@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Trilhas Consenza — Explore trilhas com a gente do Consenza. Gratuito, com guias e caronas compartilhadas.">
+  <meta name="theme-color" content="#1b4332">
+  <title>Trilhas Consenza</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ========== NAVBAR ========== -->
+  <nav class="navbar" id="navbar">
+    <div class="container navbar__inner">
+      <a href="#" class="navbar__logo">
+        <svg class="navbar__logo-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M16 2L4 28h24L16 2z" fill="#52b788" stroke="#1b4332" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M16 12l6 16H10l6-16z" fill="#2d6a4f"/>
+        </svg>
+        <span>Trilhas Consenza</span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#como-funciona" class="nav-link">Como Funciona</a></li>
+        <li><a href="#eventos" class="nav-link">Trilhas</a></li>
+        <li><a href="#faq" class="nav-link">FAQ</a></li>
+        <li><a href="#eventos" class="btn btn-primary btn-sm">Inscreva-se</a></li>
+      </ul>
+      <button class="navbar__hamburger" id="hamburgerBtn" aria-label="Abrir menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ========== HERO ========== -->
+  <header class="hero" id="hero">
+    <div class="container hero__inner">
+      <h1 class="hero__title">Explore trilhas com a gente do Consenza</h1>
+      <p class="hero__subtitle">Trilhas gratuitas com guias experientes e sistema de caronas compartilhadas. Naturaleza, comunidade e aventura &mdash; tudo organizado por moradores, para moradores.</p>
+      <div class="hero__actions">
+        <a href="#eventos" class="btn btn-white btn-lg">Ver Pr&oacute;ximas Trilhas</a>
+        <a href="#como-funciona" class="btn btn-outline-white btn-lg">Como Funciona</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========== COMO FUNCIONA ========== -->
+  <section class="section como-funciona" id="como-funciona">
+    <div class="container">
+      <h2 class="section__title">Como Funciona</h2>
+      <p class="section__subtitle">Simples, comunit&aacute;rio e sem burocracia.</p>
+      <div class="cards-grid">
+        <div class="card">
+          <div class="card__icon">
+            <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="#2d6a4f" stroke-width="2"/><path d="M16 30c0-4 3.6-7.2 8-7.2s8 3.2 8 7.2" stroke="#2d6a4f" stroke-width="2" stroke-linecap="round"/><circle cx="24" cy="16" r="5" stroke="#2d6a4f" stroke-width="2"/></svg>
+          </div>
+          <h3 class="card__title">O Movimento</h3>
+          <p class="card__text">Um grupo de moradores do Consenza que se re&uacute;ne para explorar trilhas e montanhas juntos. Organiza&ccedil;&atilde;o comunit&aacute;ria, sem fins lucrativos.</p>
+        </div>
+        <div class="card">
+          <div class="card__icon">
+            <svg viewBox="0 0 48 48" fill="none"><path d="M14 38l-4-16h28l-4 16H14z" fill="#d8f3dc" stroke="#2d6a4f" stroke-width="2" stroke-linejoin="round"/><path d="M20 22V12a4 4 0 118 0v10" stroke="#2d6a4f" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+          <h3 class="card__title">Gratuito + Guias</h3>
+          <p class="card__text">Todas as trilhas s&atilde;o gratuitas e contam com guias experientes para seguran&ccedil;a e orienta&ccedil;&atilde;o. Voc&ecirc; s&oacute; precisa de vontade.</p>
+        </div>
+        <div class="card">
+          <div class="card__icon">
+            <svg viewBox="0 0 48 48" fill="none"><rect x="8" y="24" width="32" height="16" rx="4" fill="#d8f3dc" stroke="#2d6a4f" stroke-width="2"/><circle cx="16" cy="40" r="4" stroke="#2d6a4f" stroke-width="2"/><circle cx="32" cy="40" r="4" stroke="#2d6a4f" stroke-width="2"/><path d="M8 24l6-12h20l6 12" stroke="#2d6a4f" stroke-width="2" stroke-linejoin="round"/></svg>
+          </div>
+          <h3 class="card__title">Caronas Compartilhadas</h3>
+          <p class="card__text">Dividimos transporte, combust&iacute;vel, ped&aacute;gio e estacionamento. O sistema combina motoristas e passageiros automaticamente.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== EVENTOS ========== -->
+  <section class="section eventos" id="eventos">
+    <div class="container">
+      <h2 class="section__title">Pr&oacute;ximas Trilhas</h2>
+      <p class="section__subtitle">Escolha sua pr&oacute;xima aventura.</p>
+      <div id="eventosGrid" class="eventos-grid">
+        <p class="eventos-grid__loading">Carregando trilhas...</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CTA ========== -->
+  <section class="cta" id="cta">
+    <div class="container cta__inner">
+      <h2 class="cta__title">Bora trilhar?</h2>
+      <p class="cta__text">V&aacute; para a lista de trilhas e garanta sua vaga.</p>
+      <a href="#eventos" class="btn btn-white btn-lg">Ver Trilhas Dispon&iacute;veis</a>
+    </div>
+  </section>
+
+  <!-- ========== FAQ ========== -->
+  <section class="section faq" id="faq">
+    <div class="container">
+      <h2 class="section__title">Perguntas Frequentes</h2>
+      <p class="section__subtitle">Tudo que voc&ecirc; precisa saber antes de ir.</p>
+      <div class="faq-list">
+
+        <div class="faq-item">
+          <button class="faq-item__question" aria-expanded="false">
+            <span>As trilhas s&atilde;o realmente gratuitas?</span>
+            <span class="faq-item__toggle">+</span>
+          </button>
+          <div class="faq-item__answer">
+            <p>Sim! As trilhas s&atilde;o 100% gratuitas. O &uacute;nico custo envolvido &eacute; a divis&atilde;o do combust&iacute;vel e ped&aacute;gio quando usamos caronas compartilhadas. N&atilde;o cobramos inscri&ccedil;&atilde;o, mensalidade ou qualquer taxa.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-item__question" aria-expanded="false">
+            <span>Preciso ter experi&ecirc;ncia em trilhas?</span>
+            <span class="faq-item__toggle">+</span>
+          </button>
+          <div class="faq-item__answer">
+            <p>N&atilde;o! Temos trilhas de todos os n&iacute;veis de dificuldade: f&aacute;cil, moderado e dif&iacute;cil. Cada trilha tem um badge de dificuldade para voc&ecirc; escolher a que melhor se adapta ao seu n&iacute;vel. Al&eacute;m disso, todas contam com guias experientes.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-item__question" aria-expanded="false">
+            <span>Como funciona o sistema de caronas?</span>
+            <span class="faq-item__toggle">+</span>
+          </button>
+          <div class="faq-item__answer">
+            <p>Ao se inscrever, voc&ecirc; informa se precisa de carona, se pode oferecer ou se n&atilde;o precisa. Nosso sistema combina automaticamente motoristas com passageiros por ordem de inscri&ccedil;&atilde;o. O contato &eacute; compartilhado entre ambos para organiza&ccedil;&atilde;o do encontro.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-item__question" aria-expanded="false">
+            <span>Preciso ser morador do Consenza para participar?</span>
+            <span class="faq-item__toggle">+</span>
+          </button>
+          <div class="faq-item__answer">
+            <p>N&atilde;o! Moradores t&ecirc;m prioridade, mas convidados tamb&eacute;m podem participar. Basta se cadastrar no site. Cada evento indica se h&aacute; restri&ccedil;&otilde;es de vagas.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-item__question" aria-expanded="false">
+            <span>O que levar para a trilha?</span>
+            <span class="faq-item__toggle">+</span>
+          </button>
+          <div class="faq-item__answer">
+            <p>O essencial inclui: &aacute;gua (m&iacute;nimo 1,5L), lanche leve, protetor solar, chap&eacute;u, cal&ccedil;ado fechado com grip, roupa leve e confort&aacute;vel, e repelente de insetos. Antes de cada trilha, enviamos um checklist completo pelo grupo de WhatsApp.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-item__question" aria-expanded="false">
+            <span>Posso levar amigos que n&atilde;o moram no Consenza?</span>
+            <span class="faq-item__toggle">+</span>
+          </button>
+          <div class="faq-item__answer">
+            <p>Sim! Voc&ecirc; pode se inscrever como grupo e adicionar os dados dos seus acompanhantes. Eles precisam preencher nome, WhatsApp e n&iacute;vel de experi&ecirc;ncia. As vagas do carro precisam ser suficientes para todo o grupo.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer" id="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <a href="#" class="footer__logo">
+          <svg class="footer__logo-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M16 2L4 28h24L16 2z" fill="#52b788" stroke="#d8f3dc" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M16 12l6 16H10l6-16z" fill="#2d6a4f"/>
+          </svg>
+          <span>Trilhas Consenza</span>
+        </a>
+        <p class="footer__address">Condom&iacute;nio Consenza<br>Curitiba, PR &mdash; Brasil</p>
+      </div>
+      <div class="footer__links">
+        <h4 class="footer__links-title">Navega&ccedil;&atilde;o</h4>
+        <ul>
+          <li><a href="#como-funciona">Como Funciona</a></li>
+          <li><a href="#eventos">Trilhas</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#eventos" class="btn btn-primary btn-sm">Inscreva-se</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <div class="container">
+        <p>&copy; 2026 Trilhas Consenza. Organiza&ccedil;&atilde;o comunit&aacute;ria sem fins lucrativos.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========== MODAL SAIBA MAIS ========== -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="modal">
+      <button class="modal__close" id="modalClose" aria-label="Fechar modal">&times;</button>
+
+      <div class="modal__gallery" id="modalGallery">
+        <span class="modal__gallery-placeholder">Fotos da Trilha</span>
+      </div>
+
+      <div class="modal__body">
+        <span class="badge" id="modalBadge">F&aacute;cil</span>
+        <h2 class="modal__title" id="modalTitle">Nome da Trilha</h2>
+
+        <div class="modal__meta">
+          <div class="modal__meta-item">
+            <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z"/></svg>
+            <span id="modalLocation">Local</span>
+          </div>
+          <div class="modal__meta-item">
+            <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z"/></svg>
+            <span id="modalDate">Data</span>
+          </div>
+          <div class="modal__meta-item">
+            <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z"/></svg>
+            <span id="modalDuration">Dura&ccedil;&atilde;o</span>
+          </div>
+        </div>
+
+        <p class="modal__description" id="modalDescription">Descri&ccedil;&atilde;o da trilha...</p>
+
+        <div class="modal__inscritos">
+          <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zm8 0a3 3 0 11-6 0 3 3 0 016 0zm-4.07 11c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z"/></svg>
+          <span><strong id="modalInscritos">0</strong> inscritos</span>
+        </div>
+
+        <button class="btn btn-primary btn-block btn-lg" id="modalBtnInscrever">Inscreva-se</button>
+
+        <div class="modal__login-warning" id="modalLoginWarning">
+          <p>Fa&ccedil;a login para se inscrever nesta trilha.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== SCRIPTS ========== -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/events.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
