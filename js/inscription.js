@@ -70,6 +70,11 @@ async function openInscriptionModal(eventId) {
     }
   }
 
+  const detailOverlay = document.getElementById('modalOverlay');
+  if (detailOverlay && detailOverlay.classList.contains('active')) {
+    detailOverlay.classList.remove('active');
+  }
+
   document.getElementById('modalInscriptionOverlay').classList.add('active');
   document.body.style.overflow = 'hidden';
 }

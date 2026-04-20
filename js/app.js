@@ -130,6 +130,11 @@ function openModal(eventId) {
     gallery.innerHTML = '<span class="modal__gallery-placeholder">📸 Fotos em breve</span>';
   }
 
+  const eventsListOverlay = document.getElementById('modalEventsListOverlay');
+  if (eventsListOverlay && eventsListOverlay.classList.contains('active')) {
+    eventsListOverlay.classList.remove('active');
+  }
+
   document.getElementById('modalOverlay').classList.add('active');
   document.body.style.overflow = 'hidden';
 }
