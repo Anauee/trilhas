@@ -18,3 +18,5 @@ wa-logs.txt
 # Environment
 .env
 .env.local
+
+.vercel

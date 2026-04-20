@@ -44,7 +44,7 @@ function renderEventos(eventos) {
   grid.innerHTML = eventos.map(evento => {
     const dif = dificuldadeLabel(evento.dificuldade);
     return `
-      <div class="event-card" data-event-id="${evento.id}">
+      <div class="event-card" onclick="openModal('${evento.id}')">
         <div class="event-card__header">
           <h3 class="event-card__title">${evento.titulo}</h3>
           <p class="event-card__location">
@@ -65,7 +65,7 @@ function renderEventos(eventos) {
           </div>
           <div class="event-card__footer">
             <span class="badge ${dif.class}">${dif.label}</span>
-            <button class="btn btn-primary btn-sm" onclick="openModal('${evento.id}')">Saiba Mais</button>
+            <button class="btn btn-primary btn-sm">Saiba Mais</button>
           </div>
         </div>
       </div>

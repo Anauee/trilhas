@@ -19,11 +19,6 @@ function setupInscriptionModals() {
     modalClose.addEventListener('click', closeInscriptionModal);
   }
   
-  if (overlay) {
-    overlay.addEventListener('click', (e) => {
-      if (e.target === overlay) closeInscriptionModal();
-    });
-  }
 
   // Handle open from main event modal
   const btnInscrever = document.getElementById('modalBtnInscrever');

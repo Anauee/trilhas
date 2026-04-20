@@ -9,7 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=1.1">
+  <link rel="stylesheet" href="css/overhaul.css?v=1.1">
 </head>
 <body>
 
@@ -31,7 +32,7 @@
         <li id="navUser" style="display: none;">
           <button class="nav-link" id="btnMyInscriptions">Minhas Inscrições</button>
         </li>
-        <li><a href="#eventos" class="btn btn-primary btn-sm">Inscreva-se</a></li>
+        <li><button class="btn btn-primary btn-sm" id="btnOpenEventsList">Inscreva-se</button></li>
       </ul>
       <button class="navbar__hamburger" id="hamburgerBtn" aria-label="Abrir menu">
         <span></span>
@@ -47,7 +48,7 @@
       <h1 class="hero__title">A aventura começa logo ali, entre vizinhos.</h1>
       <p class="hero__subtitle">Descubra as montanhas mais bonitas do Paraná com a segurança de guias experientes e a companhia dos seus vizinhos do Consenza. Sem custos, sem complicações e com carona garantida.</p>
       <div class="hero__actions">
-        <a href="#eventos" class="btn btn-white btn-lg">Explorar Próximas Trilhas</a>
+        <button class="btn btn-white btn-lg" id="btnHeroOpenEvents">Explorar Próximas Trilhas</button>
         <a href="#como-funciona" class="btn btn-outline-white btn-lg">Como Começar</a>
       </div>
     </div>
@@ -100,7 +101,7 @@
     <div class="container cta__inner">
       <h2 class="cta__title">Sua próxima aventura está esperando.</h2>
       <p class="cta__text">As vagas são limitadas por evento para garantir a melhor experiência para todos. Garanta a sua agora.</p>
-      <a href="#eventos" class="btn btn-white btn-lg">Reservar Minha Vaga</a>
+      <button class="btn btn-white btn-lg" id="btnCTAOpenEvents">Reservar Minha Vaga</button>
     </div>
   </section>
 
@@ -416,18 +417,98 @@
     </div>
   </div>
 
-  <!-- ========== MODAL MINHAS INSCRIÇÕES ========== -->
-  <div class="modal-overlay" id="modalMyInscriptionsOverlay">
-    <div class="modal" id="modalMyInscriptions">
-      <button class="modal__close" id="modalMyInscriptionsClose">&times;</button>
+  <!-- ========== MODAL EVENT LIST (NEW) ========== -->
+  <div class="modal-overlay" id="modalEventsListOverlay">
+    <div class="modal modal--large" id="modalEventsList">
+      <button class="modal__close" id="modalEventsListClose">&times;</button>
       <div class="modal__body">
-        <h2 class="modal__title">Minhas Inscrições</h2>
-        <div id="myInscriptionsList" class="my-inscriptions-list">
-          <!-- Carregado via JS -->
-          <p class="loading-text">Carregando...</p>
+        <h2 class="modal__title">Próximas Aventuras</h2>
+        <p class="modal__subtitle">Selecione uma trilha para ver os detalhes e se inscrever.</p>
+        <div id="modalEventsGrid" class="events-list-grid">
+          <!-- Populated via JS -->
+          <p class="loading-text">Buscando trilhas disponíveis...</p>
         </div>
-        <button class="btn btn-outline btn-block" onclick="signOut()" style="margin-top: 2rem;">Sair da Conta</button>
       </div>
+    </div>
+  </div>
+
+  <!-- ========== MODAL PERFIL (REFACTORED) ========== -->
+  <div class="modal-overlay" id="modalProfileOverlay">
+    <div class="modal modal--large" id="modalProfile">
+      <button class="modal__close" id="modalProfileClose">&times;</button>
+      <div class="modal__body">
+        <div class="profile-header">
+          <h2 class="modal__title">Minha Conta</h2>
+          <div class="profile-tabs">
+            <button class="profile-tab active" data-tab="inscriptions">Inscrições</button>
+            <button class="profile-tab" data-tab="data">Meus Dados</button>
+            <button class="profile-tab" data-tab="security">Segurança</button>
+          </div>
+        </div>
+
+        <div class="profile-content">
+          <!-- Tab: Inscrições -->
+          <div class="profile-section active" id="profile-inscriptions">
+            <div id="myInscriptionsList" class="my-inscriptions-list">
+              <p class="loading-text">Carregando suas inscrições...</p>
+            </div>
+          </div>
+
+          <!-- Tab: Meus Dados -->
+          <div class="profile-section" id="profile-data">
+            <form id="formUpdateProfile" class="auth-form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="profNome">Nome Completo</label>
+                  <input type="text" id="profNome" required>
+                </div>
+                <div class="form-group">
+                  <label for="profWhatsapp">WhatsApp</label>
+                  <input type="tel" id="profWhatsapp" required>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="profBloco">Bloco</label>
+                  <input type="text" id="profBloco">
+                </div>
+                <div class="form-group">
+                  <label for="profApto">Apartamento</label>
+                  <input type="text" id="profApto">
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary">Salvar Alterações</button>
+            </form>
+          </div>
+
+          <!-- Tab: Segurança -->
+          <div class="profile-section" id="profile-security">
+            <form id="formChangePassword" class="auth-form">
+              <div class="form-group">
+                <label for="newPassword">Nova Senha</label>
+                <input type="password" id="newPassword" required minlength="6" placeholder="Mínimo 6 caracteres">
+              </div>
+              <div class="form-group">
+                <label for="confirmPassword">Confirmar Nova Senha</label>
+                <input type="password" id="confirmPassword" required minlength="6">
+              </div>
+              <button type="submit" class="btn btn-primary">Atualizar Senha</button>
+            </form>
+            <hr style="margin: 2rem 0; border: 0; border-top: 1px solid var(--clr-border);">
+            <button class="btn btn-outline btn-block" onclick="signOut()">Sair da Conta</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== MODAL LIGHTBOX (NEW) ========== -->
+  <div class="modal-overlay modal-overlay--lightbox" id="modalLightboxOverlay">
+    <button class="lightbox-close" id="lightboxClose">&times;</button>
+    <button class="lightbox-nav lightbox-nav--prev" id="lightboxPrev">&larr;</button>
+    <button class="lightbox-nav lightbox-nav--next" id="lightboxNext">&rarr;</button>
+    <div class="lightbox-content">
+      <img src="" alt="Lightbox Image" id="lightboxImage">
     </div>
   </div>
 

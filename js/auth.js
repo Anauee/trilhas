@@ -59,17 +59,6 @@ function setupAuthModals() {
     });
   }
 
-  // Close on overlay click
-  [modalLoginOverlay, modalRegisterOverlay].forEach(overlay => {
-    if (overlay) {
-      overlay.addEventListener('click', (e) => {
-        if (e.target === overlay) {
-          overlay.classList.remove('active');
-          document.body.style.overflow = '';
-        }
-      });
-    }
-  });
 }
 
 function handleAuthStateChange() {
