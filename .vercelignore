@@ -1,0 +1,12 @@
+.git
+.agents
+.claude
+.trae
+.mcp.json
+mcp-logs.txt
+wa-logs.txt
+*.sql
+docs
+DESIGN.md
+MEMORY.md
+skills-lock.json
