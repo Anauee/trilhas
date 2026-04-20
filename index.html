@@ -8,7 +8,7 @@
   <title>Trilhas Consenza</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -18,8 +18,8 @@
     <div class="container navbar__inner">
       <a href="#" class="navbar__logo">
         <svg class="navbar__logo-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M16 2L4 28h24L16 2z" fill="#52b788" stroke="#1b4332" stroke-width="2" stroke-linejoin="round"/>
-          <path d="M16 12l6 16H10l6-16z" fill="#2d6a4f"/>
+          <path d="M16 2L4 28h24L16 2z" fill="#10b981" stroke="#064e3b" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M16 12l6 16H10l6-16z" fill="#064e3b"/>
         </svg>
         <span>Trilhas Consenza</span>
       </a>
@@ -27,6 +27,10 @@
         <li><a href="#como-funciona" class="nav-link">Como Funciona</a></li>
         <li><a href="#eventos" class="nav-link">Trilhas</a></li>
         <li><a href="#faq" class="nav-link">FAQ</a></li>
+        <li id="navAuth"><button class="nav-link" id="btnOpenLogin">Login</button></li>
+        <li id="navUser" style="display: none;">
+          <button class="nav-link" id="btnMyInscriptions">Minhas Inscrições</button>
+        </li>
         <li><a href="#eventos" class="btn btn-primary btn-sm">Inscreva-se</a></li>
       </ul>
       <button class="navbar__hamburger" id="hamburgerBtn" aria-label="Abrir menu">
@@ -40,11 +44,11 @@
   <!-- ========== HERO ========== -->
   <header class="hero" id="hero">
     <div class="container hero__inner">
-      <h1 class="hero__title">Explore trilhas com a gente do Consenza</h1>
-      <p class="hero__subtitle">Trilhas gratuitas com guias experientes e sistema de caronas compartilhadas. Naturaleza, comunidade e aventura &mdash; tudo organizado por moradores, para moradores.</p>
+      <h1 class="hero__title">A aventura começa logo ali, entre vizinhos.</h1>
+      <p class="hero__subtitle">Descubra as montanhas mais bonitas do Paraná com a segurança de guias experientes e a companhia dos seus vizinhos do Consenza. Sem custos, sem complicações e com carona garantida.</p>
       <div class="hero__actions">
-        <a href="#eventos" class="btn btn-white btn-lg">Ver Pr&oacute;ximas Trilhas</a>
-        <a href="#como-funciona" class="btn btn-outline-white btn-lg">Como Funciona</a>
+        <a href="#eventos" class="btn btn-white btn-lg">Explorar Próximas Trilhas</a>
+        <a href="#como-funciona" class="btn btn-outline-white btn-lg">Como Começar</a>
       </div>
     </div>
   </header>
@@ -57,24 +61,24 @@
       <div class="cards-grid">
         <div class="card">
           <div class="card__icon">
-            <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="#2d6a4f" stroke-width="2"/><path d="M16 30c0-4 3.6-7.2 8-7.2s8 3.2 8 7.2" stroke="#2d6a4f" stroke-width="2" stroke-linecap="round"/><circle cx="24" cy="16" r="5" stroke="#2d6a4f" stroke-width="2"/></svg>
+            <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="#10b981" stroke-width="2"/><path d="M16 30c0-4 3.6-7.2 8-7.2s8 3.2 8 7.2" stroke="#10b981" stroke-width="2" stroke-linecap="round"/><circle cx="24" cy="16" r="5" stroke="#10b981" stroke-width="2"/></svg>
           </div>
-          <h3 class="card__title">O Movimento</h3>
-          <p class="card__text">Um grupo de moradores do Consenza que se re&uacute;ne para explorar trilhas e montanhas juntos. Organiza&ccedil;&atilde;o comunit&aacute;ria, sem fins lucrativos.</p>
+          <h3 class="card__title">Sua Comunidade, em Movimento</h3>
+          <p class="card__text">Muito mais que caminhar: é sobre criar laços reais com quem mora ao seu lado, enquanto exploramos os cenários mais incríveis da nossa região.</p>
         </div>
         <div class="card">
           <div class="card__icon">
-            <svg viewBox="0 0 48 48" fill="none"><path d="M14 38l-4-16h28l-4 16H14z" fill="#d8f3dc" stroke="#2d6a4f" stroke-width="2" stroke-linejoin="round"/><path d="M20 22V12a4 4 0 118 0v10" stroke="#2d6a4f" stroke-width="2" stroke-linecap="round"/></svg>
+            <svg viewBox="0 0 48 48" fill="none"><path d="M14 38l-4-16h28l-4 16H14z" fill="#d1fae5" stroke="#10b981" stroke-width="2" stroke-linejoin="round"/><path d="M20 22V12a4 4 0 118 0v10" stroke="#10b981" stroke-width="2" stroke-linecap="round"/></svg>
           </div>
-          <h3 class="card__title">Gratuito + Guias</h3>
-          <p class="card__text">Todas as trilhas s&atilde;o gratuitas e contam com guias experientes para seguran&ccedil;a e orienta&ccedil;&atilde;o. Voc&ecirc; s&oacute; precisa de vontade.</p>
+          <h3 class="card__title">Segurança em Primeiro Lugar</h3>
+          <p class="card__text">Não importa se é sua primeira vez ou se você já é veterano. Nossos guias experientes garantem uma jornada segura e sem estresse para todos.</p>
         </div>
         <div class="card">
           <div class="card__icon">
-            <svg viewBox="0 0 48 48" fill="none"><rect x="8" y="24" width="32" height="16" rx="4" fill="#d8f3dc" stroke="#2d6a4f" stroke-width="2"/><circle cx="16" cy="40" r="4" stroke="#2d6a4f" stroke-width="2"/><circle cx="32" cy="40" r="4" stroke="#2d6a4f" stroke-width="2"/><path d="M8 24l6-12h20l6 12" stroke="#2d6a4f" stroke-width="2" stroke-linejoin="round"/></svg>
+            <svg viewBox="0 0 48 48" fill="none"><rect x="8" y="24" width="32" height="16" rx="4" fill="#d1fae5" stroke="#10b981" stroke-width="2"/><circle cx="16" cy="40" r="4" stroke="#10b981" stroke-width="2"/><circle cx="32" cy="40" r="4" stroke="#10b981" stroke-width="2"/><path d="M8 24l6-12h20l6 12" stroke="#10b981" stroke-width="2" stroke-linejoin="round"/></svg>
           </div>
-          <h3 class="card__title">Caronas Compartilhadas</h3>
-          <p class="card__text">Dividimos transporte, combust&iacute;vel, ped&aacute;gio e estacionamento. O sistema combina motoristas e passageiros automaticamente.</p>
+          <h3 class="card__title">Carona Sem Complicação</h3>
+          <p class="card__text">Nosso sistema inteligente combina motoristas e passageiros automaticamente. Você economiza no transporte e ainda ganha novos amigos no caminho.</p>
         </div>
       </div>
     </div>
@@ -94,9 +98,9 @@
   <!-- ========== CTA ========== -->
   <section class="cta" id="cta">
     <div class="container cta__inner">
-      <h2 class="cta__title">Bora trilhar?</h2>
-      <p class="cta__text">V&aacute; para a lista de trilhas e garanta sua vaga.</p>
-      <a href="#eventos" class="btn btn-white btn-lg">Ver Trilhas Dispon&iacute;veis</a>
+      <h2 class="cta__title">Sua próxima aventura está esperando.</h2>
+      <p class="cta__text">As vagas são limitadas por evento para garantir a melhor experiência para todos. Garanta a sua agora.</p>
+      <a href="#eventos" class="btn btn-white btn-lg">Reservar Minha Vaga</a>
     </div>
   </section>
 
@@ -109,21 +113,31 @@
 
         <div class="faq-item">
           <button class="faq-item__question" aria-expanded="false">
-            <span>As trilhas s&atilde;o realmente gratuitas?</span>
+            <span>As trilhas são realmente gratuitas?</span>
             <span class="faq-item__toggle">+</span>
           </button>
           <div class="faq-item__answer">
-            <p>Sim! As trilhas s&atilde;o 100% gratuitas. O &uacute;nico custo envolvido &eacute; a divis&atilde;o do combust&iacute;vel e ped&aacute;gio quando usamos caronas compartilhadas. N&atilde;o cobramos inscri&ccedil;&atilde;o, mensalidade ou qualquer taxa.</p>
+            <p>Sim! O Trilhas Consenza é um movimento de moradores para moradores. Não cobramos taxas, inscrições ou mensalidades. O único custo é a divisão justa de combustível e pedágio quando usamos o sistema de caronas.</p>
           </div>
         </div>
 
         <div class="faq-item">
           <button class="faq-item__question" aria-expanded="false">
-            <span>Preciso ter experi&ecirc;ncia em trilhas?</span>
+            <span>Preciso ser um "atleta" para participar?</span>
             <span class="faq-item__toggle">+</span>
           </button>
           <div class="faq-item__answer">
-            <p>N&atilde;o! Temos trilhas de todos os n&iacute;veis de dificuldade: f&aacute;cil, moderado e dif&iacute;cil. Cada trilha tem um badge de dificuldade para voc&ecirc; escolher a que melhor se adapta ao seu n&iacute;vel. Al&eacute;m disso, todas contam com guias experientes.</p>
+            <p>De jeito nenhum! Temos trilhas de todos os níveis. Se você está começando, nossas trilhas de nível "Fácil" são perfeitas para sentir o clima sem pressa. A ideia é aproveitar a jornada, não chegar primeiro.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-item__question" aria-expanded="false">
+            <span>Não conheço ninguém no grupo. Vou me sentir deslocado?</span>
+            <span class="faq-item__toggle">+</span>
+          </button>
+          <div class="faq-item__answer">
+            <p>Essa é a melhor parte! A maioria das pessoas começa exatamente assim. O clima das trilhas é extremamente acolhedor e, ao final do primeiro quilômetro, você já terá feito novos amigos no prédio.</p>
           </div>
         </div>
 
@@ -133,37 +147,27 @@
             <span class="faq-item__toggle">+</span>
           </button>
           <div class="faq-item__answer">
-            <p>Ao se inscrever, voc&ecirc; informa se precisa de carona, se pode oferecer ou se n&atilde;o precisa. Nosso sistema combina automaticamente motoristas com passageiros por ordem de inscri&ccedil;&atilde;o. O contato &eacute; compartilhado entre ambos para organiza&ccedil;&atilde;o do encontro.</p>
+            <p>Ao se inscrever, você escolhe se quer oferecer ou receber carona. Nosso sistema faz o "match" automático e conecta você ao seu vizinho. É prático, ecológico e uma ótima oportunidade para já ir batendo papo no caminho.</p>
           </div>
         </div>
 
         <div class="faq-item">
           <button class="faq-item__question" aria-expanded="false">
-            <span>Preciso ser morador do Consenza para participar?</span>
+            <span>O que eu realmente preciso levar?</span>
             <span class="faq-item__toggle">+</span>
           </button>
           <div class="faq-item__answer">
-            <p>N&atilde;o! Moradores t&ecirc;m prioridade, mas convidados tamb&eacute;m podem participar. Basta se cadastrar no site. Cada evento indica se h&aacute; restri&ccedil;&otilde;es de vagas.</p>
+            <p>Para começar: água, um lanche leve, protetor solar e calçados fechados (tênis com boa aderência). Antes de cada evento, enviamos um checklist detalhado no grupo para você não esquecer nada importante.</p>
           </div>
         </div>
 
         <div class="faq-item">
           <button class="faq-item__question" aria-expanded="false">
-            <span>O que levar para a trilha?</span>
+            <span>Posso levar convidados de fora do Consenza?</span>
             <span class="faq-item__toggle">+</span>
           </button>
           <div class="faq-item__answer">
-            <p>O essencial inclui: &aacute;gua (m&iacute;nimo 1,5L), lanche leve, protetor solar, chap&eacute;u, cal&ccedil;ado fechado com grip, roupa leve e confort&aacute;vel, e repelente de insetos. Antes de cada trilha, enviamos um checklist completo pelo grupo de WhatsApp.</p>
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button class="faq-item__question" aria-expanded="false">
-            <span>Posso levar amigos que n&atilde;o moram no Consenza?</span>
-            <span class="faq-item__toggle">+</span>
-          </button>
-          <div class="faq-item__answer">
-            <p>Sim! Voc&ecirc; pode se inscrever como grupo e adicionar os dados dos seus acompanhantes. Eles precisam preencher nome, WhatsApp e n&iacute;vel de experi&ecirc;ncia. As vagas do carro precisam ser suficientes para todo o grupo.</p>
+            <p>Sim! Moradores têm prioridade nas vagas, mas amigos e familiares são super bem-vindos. Basta incluí-los na sua inscrição para que possamos organizar o grupo e as caronas corretamente.</p>
           </div>
         </div>
 
@@ -245,9 +249,194 @@
     </div>
   </div>
 
+  <!-- ========== MODAL LOGIN ========== -->
+  <div class="modal-overlay" id="modalLoginOverlay">
+    <div class="modal modal--small" id="modalLogin">
+      <button class="modal__close" id="modalLoginClose">&times;</button>
+      <div class="modal__body">
+        <h2 class="modal__title">Login</h2>
+        <form id="formLogin" class="auth-form">
+          <div class="form-group">
+            <label for="loginEmail">Email</label>
+            <input type="email" id="loginEmail" required placeholder="seu@email.com">
+          </div>
+          <div class="form-group">
+            <label for="loginPassword">Senha</label>
+            <input type="password" id="loginPassword" required placeholder="••••••••">
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Entrar</button>
+          <p class="auth-switch">N&atilde;o tem conta? <a href="#" id="btnToRegister">Cadastre-se</a></p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== MODAL CADASTRO ========== -->
+  <div class="modal-overlay" id="modalRegisterOverlay">
+    <div class="modal modal--small" id="modalRegister">
+      <button class="modal__close" id="modalRegisterClose">&times;</button>
+      <div class="modal__body">
+        <h2 class="modal__title">Criar Conta</h2>
+        <form id="formRegister" class="auth-form">
+          <div class="form-group">
+            <label for="regEmail">Email</label>
+            <input type="email" id="regEmail" required placeholder="seu@email.com">
+          </div>
+          <div class="form-group">
+            <label for="regPassword">Senha</label>
+            <input type="password" id="regPassword" required minlength="6" placeholder="M&iacute;nimo 6 caracteres">
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Cadastrar</button>
+          <p class="auth-switch">J&aacute; tem conta? <a href="#" id="btnToLogin">Fazer Login</a></p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== MODAL INSCRIÇÃO (MULTI-STEP) ========== -->
+  <div class="modal-overlay" id="modalInscriptionOverlay">
+    <div class="modal" id="modalInscription">
+      <button class="modal__close" id="modalInscriptionClose">&times;</button>
+      
+      <div class="modal__body">
+        <div class="stepper" id="stepper">
+          <div class="step active" data-step="1">1</div>
+          <div class="step" data-step="2">2</div>
+          <div class="step" data-step="3">3</div>
+          <div class="step" data-step="4">4</div>
+          <div class="step" data-step="5">5</div>
+          <div class="step" data-step="6">6</div>
+        </div>
+
+        <form id="formInscription" class="inscription-form">
+          <!-- STEP 1: DADOS PESSOAIS -->
+          <div class="form-step active" data-step="1">
+            <h3>Dados Pessoais</h3>
+            <div class="form-group">
+              <label for="insNome">Nome Completo</label>
+              <input type="text" id="insNome" required placeholder="Seu nome">
+            </div>
+            <div class="form-group">
+              <label for="insWhatsapp">WhatsApp</label>
+              <input type="tel" id="insWhatsapp" required placeholder="(00) 00000-0000">
+            </div>
+          </div>
+
+          <!-- STEP 2: EMERGÊNCIA -->
+          <div class="form-step" data-step="2">
+            <h3>Contato de Emergência</h3>
+            <div class="form-group">
+              <label for="insEmerg1Nome">Emergência 1 (Nome)</label>
+              <input type="text" id="insEmerg1Nome" required placeholder="Nome do contato">
+            </div>
+            <div class="form-group">
+              <label for="insEmerg1Tel">Emergência 1 (Telefone)</label>
+              <input type="tel" id="insEmerg1Tel" required placeholder="(00) 00000-0000">
+            </div>
+            <div class="form-group">
+              <label for="insEmerg2Nome">Emergência 2 (Opcional)</label>
+              <input type="text" id="insEmerg2Nome" placeholder="Nome do contato">
+            </div>
+            <div class="form-group">
+              <label for="insEmerg2Tel">Emergência 2 (Telefone)</label>
+              <input type="tel" id="insEmerg2Tel" placeholder="(00) 00000-0000">
+            </div>
+          </div>
+
+          <!-- STEP 3: MORADIA -->
+          <div class="form-step" data-step="3">
+            <h3>Moradia</h3>
+            <div class="form-radio-group">
+              <label><input type="radio" name="insMorador" value="true" checked> Sou morador do Consenza</label>
+              <label><input type="radio" name="insMorador" value="false"> Sou convidado</label>
+            </div>
+            <div id="moradorFields">
+              <div class="form-group">
+                <label for="insBloco">Bloco</label>
+                <input type="text" id="insBloco" placeholder="Ex: A">
+              </div>
+              <div class="form-group">
+                <label for="insApto">Apartamento</label>
+                <input type="text" id="insApto" placeholder="Ex: 101">
+              </div>
+            </div>
+          </div>
+
+          <!-- STEP 4: GRUPO -->
+          <div class="form-step" data-step="4">
+            <h3>Grupo</h3>
+            <div class="form-radio-group">
+              <label><input type="radio" name="insGrupo" value="false" checked> Vou sozinho(a)</label>
+              <label><input type="radio" name="insGrupo" value="true"> Vou em grupo</label>
+            </div>
+            <div id="grupoFields" style="display: none;">
+              <p class="form-hint">Adicione os membros do seu grupo abaixo.</p>
+              <div id="membrosList"></div>
+              <button type="button" class="btn btn-outline btn-sm" id="btnAddMembro">+ Adicionar Membro</button>
+            </div>
+          </div>
+
+          <!-- STEP 5: CARONA -->
+          <div class="form-step" data-step="5">
+            <h3>Carona</h3>
+            <div class="form-radio-group">
+              <label><input type="radio" name="insCarpool" value="precisa"> Preciso de carona</label>
+              <label><input type="radio" name="insCarpool" value="oferece"> Posso oferecer carona</label>
+              <label><input type="radio" name="insCarpool" value="nao_precisa" checked> Vou por conta própria</label>
+            </div>
+            <div id="ofereceFields" style="display: none;">
+              <div class="form-group">
+                <label for="insVagas">Quantas vagas extras você tem no carro?</label>
+                <input type="number" id="insVagas" min="1" max="8" value="1">
+              </div>
+            </div>
+            <p class="form-disclaimer">Ao solicitar ou oferecer carona, você concorda com a divisão de custos (combustível/pedágio) e o compartilhamento de contato com o match.</p>
+          </div>
+
+          <!-- STEP 6: EXPERIÊNCIA -->
+          <div class="form-step" data-step="6">
+            <h3>Sua Experiência</h3>
+            <div class="form-radio-group">
+              <label><input type="radio" name="insExp" value="nunca_fez"> Nunca fiz trilha</label>
+              <label><input type="radio" name="insExp" value="ja_fez" checked> Já fiz algumas trilhas</label>
+              <label><input type="radio" name="insExp" value="habitual"> Sou trilheiro habitual</label>
+            </div>
+            <div class="form-summary" id="formSummary">
+              <!-- Resumo será gerado aqui -->
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn btn-outline" id="btnPrevStep" style="display: none;">Voltar</button>
+            <button type="button" class="btn btn-primary" id="btnNextStep">Próximo</button>
+            <button type="submit" class="btn btn-primary" id="btnSubmitInsc" style="display: none;">Confirmar Inscrição</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== MODAL MINHAS INSCRIÇÕES ========== -->
+  <div class="modal-overlay" id="modalMyInscriptionsOverlay">
+    <div class="modal" id="modalMyInscriptions">
+      <button class="modal__close" id="modalMyInscriptionsClose">&times;</button>
+      <div class="modal__body">
+        <h2 class="modal__title">Minhas Inscrições</h2>
+        <div id="myInscriptionsList" class="my-inscriptions-list">
+          <!-- Carregado via JS -->
+          <p class="loading-text">Carregando...</p>
+        </div>
+        <button class="btn btn-outline btn-block" onclick="signOut()" style="margin-top: 2rem;">Sair da Conta</button>
+      </div>
+    </div>
+  </div>
+
   <!-- ========== SCRIPTS ========== -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/supabase.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/profile.js"></script>
+  <script src="js/inscription.js"></script>
   <script src="js/events.js"></script>
   <script src="js/app.js"></script>
 </body>
