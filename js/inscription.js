@@ -233,7 +233,7 @@ async function handleInscriptionSubmit(e) {
   btnSubmit.textContent = 'Enviando...';
 
   try {
-    const { data: { session } } = await supabase.auth.getSession();
+    const { data: { session } } = await window.supabaseClient.auth.getSession();
     if (!session) throw new Error('Usuário não logado');
 
     const userId = session.user.id;

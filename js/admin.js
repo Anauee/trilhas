@@ -144,17 +144,36 @@ function renderInscriptionsTab() {
 
 function renderCarpoolsTab() {
   const list = document.getElementById('carpoolMatchesList');
-  const ofrecedores = allInscriptions.filter(i => i.carpool_tipo === 'oferece');
+  // Filtra quem oferece ou precisa de carona
+  const carpoolInscriptions = allInscriptions.filter(i => i.carpool_tipo !== 'nao_precisa');
   
-  list.innerHTML = ofrecedores.map(i => {
+  // Ordena por evento para facilitar a vida do admin
+  carpoolInscriptions.sort((a, b) => {
+    const titleA = a.tr_events?.titulo || '';
+    const titleB = b.tr_events?.titulo || '';
+    return titleA.localeCompare(titleB);
+  });
+
+  list.innerHTML = carpoolInscriptions.map(i => {
     const user = i.tr_users || {};
     const event = i.tr_events || {};
+    const isDriver = i.carpool_tipo === 'oferece';
+    
     return `
       <tr>
         <td>${event.titulo || 'N/A'}</td>
         <td>${user.nome || 'N/A'}</td>
-        <td>-</td>
-        <td>${i.vagas_carro}</td>
+        <td>
+          <span class="badge badge-${isDriver ? 'facil' : 'moderado'}">
+            ${isDriver ? 'Motorista' : 'Passageiro'}
+          </span>
+        </td>
+        <td>${isDriver ? i.vagas_carro + ' vagas' : 'Precisa'}</td>
+        <td>
+          <a href="https://wa.me/${user.whatsapp?.replace(/\D/g, '')}" target="_blank" class="btn btn-outline btn-sm">
+            ${user.whatsapp || 'N/A'}
+          </a>
+        </td>
       </tr>
     `;
   }).join('');
